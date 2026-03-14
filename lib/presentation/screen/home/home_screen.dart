@@ -4,6 +4,7 @@ import 'package:music_player/core/constants/app_strings.dart';
 import 'package:music_player/presentation/screen/home/provider/media_provider.dart';
 import 'package:music_player/presentation/screen/home/widget/player_controller.dart';
 import 'package:music_player/presentation/screen/home/widget/song_list_item.dart';
+import 'package:music_player/presentation/screen/youtube/youtube_screen.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -23,6 +24,21 @@ class HomeScreen extends StatelessWidget {
       body: Column(
         children: [
           PlayerController(),
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const YoutubeScreen(),
+                  ),
+                );
+              },
+              child: const Text("Watch YouTube"),
+            ),
+          ),
+
           Expanded(
             child: Consumer<MediaProvider>(
               builder: (context, provider, child) {
